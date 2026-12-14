@@ -59,13 +59,22 @@ public class App {
 
         try (Connection connection2 = dataSource.getConnection();
              PreparedStatement preparedStatement2 = connection2.prepareStatement(sql2);) {
-
-//            while (resultSet.next()) {
-//                String name = resultSet.getString("ProductName");
-//                System.out.printf("Product: %s%n", name);
+            preparedStatement2.setInt(1, categoryId);
+            try (ResultSet resultSet2 = preparedStatement2.executeQuery()) {
+                boolean foundAny = false;
+                while (resultSet2.next()) {
+                    foundAny = true;
+                    String name = resultSet2.getString("ProductName");
+                    int unitsInStock = resultSet2.getInt("UnitsInStock");
+                    System.out.printf("Product: %s | Units in Stock: %d%n", name, unitsInStock);
+                }
+                if (!foundAny) {
+                    System.out.println("No products found for Category ID " + categoryId);
+                }
+            }
         } catch (SQLException e) {
             System.out.println("Error accessing database. Please try again.");
-            e.printStackTrace();
+            //e.printStackTrace();
         }
     }
 }
