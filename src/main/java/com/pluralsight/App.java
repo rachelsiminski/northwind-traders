@@ -40,5 +40,32 @@ public class App {
             System.out.println("Error accessing database. Please try again.");
             //e.printStackTrace();
         }
+
+        System.out.println("Enter the category you'd like to search: ");
+        String categoryIdString = scanner.nextLine().trim();
+
+        int categoryId;
+        try {
+            categoryId = Integer.parseInt(categoryIdString);
+        } catch (NumberFormatException e) {
+            System.out.println("Unable to parse category id value, please enter a whole number like 1, 2, 3, etc.");
+            //e.printStackTrace();
+            return;
+        }
+        String sql2 = """
+                SELECT ProductName, UnitsInStock
+                FROM products
+                WHERE CategoryID = ?""";
+
+        try (Connection connection2 = dataSource.getConnection();
+             PreparedStatement preparedStatement2 = connection2.prepareStatement(sql2);) {
+
+//            while (resultSet.next()) {
+//                String name = resultSet.getString("ProductName");
+//                System.out.printf("Product: %s%n", name);
+        } catch (SQLException e) {
+            System.out.println("Error accessing database. Please try again.");
+            e.printStackTrace();
+        }
     }
 }
