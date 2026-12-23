@@ -15,9 +15,10 @@ public class App {
 
         if (password == null) {
             System.out.println("DB_PASSWORD is not set");
-        } else {
-            System.out.println("DB_PASSWORD is set: " + password.length() + " characters");
         }
+//        else {
+//            System.out.println("DB_PASSWORD is set: " + password.length() + " characters");
+//        }
 
         BasicDataSource dataSource = new BasicDataSource();
         dataSource.setUrl("jdbc:mysql://localhost:3306/northwind");
@@ -25,23 +26,26 @@ public class App {
         dataSource.setPassword(System.getenv("DB_PASSWORD"));
 
         String sql = """
-                SELECT ProductName
-                FROM products""";
+                SELECT CategoryName
+                FROM categories""";
 
         try (Connection connection = dataSource.getConnection();
              PreparedStatement preparedStatement = connection.prepareStatement(sql);
              ResultSet resultSet = preparedStatement.executeQuery()) {
 
+            System.out.println("~~  Categories  ~~\n");
+            int i = 1;
             while (resultSet.next()) {
-                String name = resultSet.getString("ProductName");
-                System.out.printf("Product: %s%n", name);
+                String name = resultSet.getString("CategoryName");
+                System.out.println(i + ") " + name);
+                i++;
             }
         } catch (SQLException e) {
             System.out.println("Error accessing database. Please try again.");
             //e.printStackTrace();
         }
 
-        System.out.println("Enter the category you'd like to search: ");
+        System.out.println("\nEnter the number for the category you'd like to search: ");
         String categoryIdString = scanner.nextLine().trim();
 
         int categoryId;
